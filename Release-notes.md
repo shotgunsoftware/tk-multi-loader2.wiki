@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.2.2
+Filter settings now initialize correctly at startup.
+
 # v0.2.1
 Minor adjustments to gracefully adjust to bug fixes in the Shotgun Utils framework.
 
@@ -62,6 +65,8 @@ Initial version for internal review. WIP Functonality.
 
 # v0.0.0
 Placeholder
+
+
 
 
 
