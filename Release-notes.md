@@ -3,6 +3,19 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.2.5
+Minor bug fixes.
+
+*Details:*
+- Fixed a bug causing the default hooks in 3dsmax not to load.
+- Fixed a bug where one of the help pages failed to load when viewed from the menu.
+- Changed the app name to "Content Loader". This is to avoid engines grouping the loader menu items under the same
+heading as the v1 loader, which is was previously was happening if you
+did an install_app and added it to an existing setup. Now instead it
+will typically not be grouped at all (because there is only a single
+item registered associated with this app) but just appear by default on
+the main menu saing "Load..."
+
 # v0.2.4
 Updated hooks. Fixed some pyside related bugs.
 
@@ -71,6 +84,8 @@ Initial version for internal review. WIP Functonality.
 
 # v0.0.0
 Placeholder
+
+
 
 
 
