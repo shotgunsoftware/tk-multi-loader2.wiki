@@ -133,10 +133,116 @@ to hide publishes that have not been approved or where their associated review v
 For each application that the loader supports, there is an actions hook which implements which actions
 that are supported for that application. For example, with something like Maya, the default hook will
 implement the `reference`, `import` and `texture_node` actions, each carrying out specific maya commands
-to bring content into the scene. As with all hooks, it is perfectly possible to override and change these, and it
+to bring content into the current Maya scene. As with all hooks, it is perfectly possible to override and change these, and it
 is also possible to create a hook that derives from the built in hook, making it easy to add additional actions
 to a built-in hook without having to duplicate lots of code.
 
- 
+Once you have defined a list of actions in a hook, you can then bind these actions to Publish File types. For 
+example, if you have a Publish File type in your pipeline named "Maya Scene" you can bind this in the configuration
+to the `reference` and `import` actions that are defined in the hook. By doing this, Toolkit will add a reference
+and an import action to each Maya Scene publish that is being shown. Separating the Publish Types from the actual 
+hook like this makes it easier to reconfigure the loader for 
+use with a different publish type setup than the one that comes with the default configuration.  
 
+By using inheritance in your hook, it would be possible to add additional actions to the default hooks like 
+this:
+
+```
+import sgtk
+import os
+
+# toolkit will automatically resolve the base class for you
+# this means that you will derive from the default hook that comes with the app
+HookBaseClass = sgtk.get_hook_baseclass()
+
+class MyActions(HookBaseClass):
+        
+    def generate_actions(self, sg_publish_data, actions, ui_area):
+        """
+        Returns a list of action instances for a particular publish.
+        This method is called each time a user clicks a publish somewhere in the UI.
+        The data returned from this hook will be used to populate the actions menu for a publish.
+    
+        The mapping between Publish types and actions are kept in a different place
+        (in the configuration) so at the point when this hook is called, the loader app
+        has already established *which* actions are appropriate for this object.
+        
+        The hook should return at least one action for each item passed in via the 
+        actions parameter.
+        
+        This method needs to return detailed data for those actions, in the form of a list
+        of dictionaries, each with name, params, caption and description keys.
+        
+        Because you are operating on a particular publish, you may tailor the output 
+        (caption, tooltip etc) to contain custom information suitable for this publish.
+        
+        The ui_area parameter is a string and indicates where the publish is to be shown. 
+        - If it will be shown in the main browsing area, "main" is passed. 
+        - If it will be shown in the details area, "details" is passed.
+        - If it will be shown in the history area, "history" is passed. 
+        
+        Please note that it is perfectly possible to create more than one action "instance" for 
+        an action! You can for example do scene introspection - if the action passed in 
+        is "character_attachment" you may for example scan the scene, figure out all the nodes
+        where this object can be attached and return a list of action instances:
+        "attach to left hand", "attach to right hand" etc. In this case, when more than 
+        one object is returned for an action, use the params key to pass additional 
+        data into the run_action hook.
+        
+        :param sg_publish_data: Shotgun data dictionary with all the standard publish fields.
+        :param actions: List of action strings which have been defined in the app configuration.
+        :param ui_area: String denoting the UI Area (see above).
+        :returns List of dictionaries, each with keys name, params, caption and description
+        """
+
+        # get the actions from the base class first
+        action_instances = super(MyActions, self).generate_actions(sg_publish_data, actions, ui_area)
+        
+        if "my_new_action" in actions:
+            action_instances.append( {"name": "my_new_action", 
+                                      "params": None,
+                                      "caption": "My New Action", 
+                                      "description": "My New Action."} )
+    
+        return action_instances
+                
+
+    def execute_action(self, name, params, sg_publish_data):
+        """
+        Execute a given action. The data sent to this be method will
+        represent one of the actions enumerated by the generate_actions method.
+        
+        :param name: Action name string representing one of the items returned by generate_actions.
+        :param params: Params data, as specified by generate_actions.
+        :param sg_publish_data: Shotgun data dictionary with all the standard publish fields.
+        :returns: No return value expected.
+        """
+        
+        # resolve local path to publish via central method
+        path = self.get_publish_path(sg_publish_data)
+        
+        if name == "my_new_action":
+            
+        
+        else:
+            # call base class implementation
+            super(MyActions, self).execute_action(name, params, sg_publish_data)
+        
+        
+        if name == "texture_node":
+            self._create_texture_node(path, sg_publish_data)
+                        
+```
   
+We could then bind this new action to a set of publish types in the configuration:
+
+```yaml
+action_mappings:
+  Maya Scene: [import, reference, my_new_action]
+  Maya Rig: [reference, my_new_action]
+  Rendered Image: [texture_node]
+```
+
+By deriving from the hook as shown above, the custom hook code only need to contain the actual added 
+business logic which makes it easier to maintain and update.
+
