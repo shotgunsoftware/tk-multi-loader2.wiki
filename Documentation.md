@@ -5,11 +5,25 @@ published files to your open scene.
 ![screenshot](images/loader.png) 
 </center>
 
-If you are working in Maya, you may reference or import a published file. If you are working in Nuke,
-you may import the contents of a published nuke script or create a read node in your currently open scene.
-Each application and file type will have a different set of actions that are applicable.
+### Where do publishes come from?
 
-Once content has been loaded in to your scene, you can use the Toolkit Breakdown app to manage that content,
+Publishes are records in Shotgun, each representing a file on disk or a sequence of files (like a sequence 
+of images for example). Publishes can be created by any application, but are typically created in Toolkit
+by a Publishing App, such as our Multi Publish App. 
+
+Publishing is a process of sharing, where a version of something goes from a work in progress to something
+that is meant to be passed down the pipeline. Typically, when you publish something, additional files are 
+generated so that the published file can be picked up by various actors downstream. 
+
+Once the publishes have been created, they can be loaded in by other people in the pipeline. This is
+where the loader comes in. The loader will let you browse the publishes stored inside Shotgun in a 
+way which is reminiscent of a file system browser. 
+
+If you are working in Maya, you may select a publish and then create a Maya reference or import it into your scene. 
+If you are working in Nuke,
+you may import the contents of a published nuke script or create a read node in your currently open scene.
+Each application and file type will have a different set of actions that is applicable.
+Once content has been loaded into your scene, you can use the Toolkit Breakdown app to manage that content,
 get a visual indication when it goes out of date because a new version has been published and update your
 current scene to use the new available version.  
 
@@ -26,7 +40,13 @@ and a collapsible details section on the right:
 
 Use the tree view on the left to quickly locate the Shot or Asset or Task that your are looking for. 
 If you know the name of the item you are looking for, you can type it into the search area and only
-items matching your search phrase will be shown in the tree. As soon as you start typing, a blue bar
+items matching your search phrase will be shown in the tree. 
+
+<center>
+<img src='images/search.png' class='drop-shadow'>
+</center>
+
+As soon as you start typing, a blue bar
 will be shown around the tree, indicating that you are no longer viewing the full tree, but a subset
 of the items in the tree, based on your search phrase. All nodes in the tree will be automatically
 expanded as you start searching. For convenience, if you right click the tree, you'll find options 
@@ -43,17 +63,15 @@ On top of the tree view, you'll find three navigation buttons.
 If you click the home button, the loader will automatically navigate to the Shot or Asset
 representing your current work area. This is handy if you want to quickly load something that 
 relates to the work you are currently doing. On startup, this is also the location the loader
-will show by default.
-
-When you select different items in the tree view, a history is built up over time. This can be navigated
-using the back and forward buttons, just like a browser. 
+will show by default. When you select different items in the tree view, a history is built up over time. 
+This can be navigated using the back and forward buttons, just like a browser. 
 
 ### Looking at publishes
 
 Once you select an item in the tree, the available publishes will be shown in the publish area in the 
 middle of the UI. Each item
 in this view represents the most recent item in a stream of publishes, so you may for example see 
-version 15 of a texture, meaning that there are 14 previous version in the version history for this item.
+version 15 of a texture, meaning that there are 14 previous versions in the version history for that item.
 
 If you only want to view items of a certain type, you can use the filter panel on the bottom left
 to quickly hide or show publishes. You'll also see a summary next to each type in the list, indicating
@@ -70,7 +88,8 @@ the *actions* dropdown menu on the publish to see all available options.
 <img src='images/actions.png' class='drop-shadow'>
 </center>
 
-If you select a Shot or Asset instead, there will be options to show that item in Shotgun or in the File system.
+If you select a Shot or Asset folder object instead, there will be options to show that item in 
+Shotgun or in the File system.
 
 ### Working with older publishes
 
@@ -84,6 +103,40 @@ If a publish has an associated review version, you will see a play button appear
 this will launch screening room in a web page, allowing you to quickly see or add notes to the version, as well
 as playing back the associated review quicktime. 
 
+<center>
+<img src='images/screening_room.png' class='drop-shadow'>
+</center>
 
 ## Configuration
 
+The loader is highly configurable and you can set it up in many different ways. The two main areas of configuration is
+the setup of what to display in the tree view and how to control which actions. For technical details, please see the 
+configuration section further down in the documentation. This section gives a mere brief overview.
+
+### The tree view
+
+The treeview is highly configurable and you can control the content of the various tabs using standard Shotgun filter
+syntax. Each tab consists of a single shotgun query which is grouped into a hierarchy. You can add arbitrary filters
+to control which items are being shown, and you can use the special keywords `{context.entity}`, `{context.project}`,
+`{context.step}`, `{context.task}` and `{context.user}` to scope a query based on the current context. Each of these 
+keywords will be replaced with the relevant context information, either `None`, if that part of the context is not
+populated or a standard Shotgun link dictionary containing the keys id, type and name. 
+
+### Filtering publishes
+
+It is possible to apply a shotgun filter to the publish query that the loader carries out when it loads
+publish data from Shotgun. This is controlled via the `publish_filters` parameter and can be used for example
+to hide publishes that have not been approved or where their associated review version has not been approved.  
+
+### Managing actions
+
+For each application that the loader supports, there is an actions hook which implements which actions
+that are supported for that application. For example, with something like Maya, the default hook will
+implement the `reference`, `import` and `texture_node` actions, each carrying out specific maya commands
+to bring content into the scene. As with all hooks, it is perfectly possible to override and change these, and it
+is also possible to create a hook that derives from the built in hook, making it easy to add additional actions
+to a built-in hook without having to duplicate lots of code.
+
+ 
+
+  
