@@ -63,13 +63,13 @@ middle of the UI. Each item
 in this view represents the most recent item in a stream of publishes, so you may for example see 
 version 15 of a texture, meaning that there are 14 previous versions in the version history for that item.
 
-If you only want to view items of a certain type, you can use the filter panel on the bottom left
+If you only want to view items of a certain type, you can use the *filter panel* on the bottom left
 to quickly hide or show publishes. You'll also see a summary next to each type in the list, indicating
 how many publishes of each type was found for the currently selected tree item.
 
 ### Bringing a publish into your scene
 
-If you want to bring version 15 into your scene, simply double click it and the loader will execute the 
+If you want to bring a item into your scene, simply double click it and the loader will execute the 
 *default action* for the publish. There may be more than one way to add an item to your scene (for example
 in Maya you may want to either reference or import another maya file into your scene). In this case, click
 the *actions* dropdown menu on the publish to see all available options.
