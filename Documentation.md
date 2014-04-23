@@ -11,21 +11,11 @@ Publishes are records in Shotgun, each representing a file on disk or a sequence
 of images for example). Publishes can be created by any application, but are typically created in Toolkit
 by a Publishing App, such as our Multi Publish App. 
 
-Publishing is a process of sharing, where a version of something goes from a work in progress to something
-that is meant to be passed down the pipeline. Typically, when you publish something, additional files are 
-generated so that the published file can be picked up by various actors downstream. 
+LINKBOX_APP:shotgunsoftware/tk-multi-publish:Toolkit Multi Publish.
 
 Once the publishes have been created, they can be loaded in by other people in the pipeline. This is
 where the loader comes in. The loader will let you browse the publishes stored inside Shotgun in a 
 way which is reminiscent of a file system browser. 
-
-If you are working in Maya, you may select a publish and then create a Maya reference or import it into your scene. 
-If you are working in Nuke,
-you may import the contents of a published nuke script or create a read node in your currently open scene.
-Each application and file type will have a different set of actions that is applicable.
-Once content has been loaded into your scene, you can use the Toolkit Breakdown app to manage that content,
-get a visual indication when it goes out of date because a new version has been published and update your
-current scene to use the new available version.  
 
 ## Overview
 
