@@ -81,7 +81,7 @@ how many publishes of each type was found for the currently selected tree item.
 
 If you want to bring version 15 into your scene, simply double click it and the loader will execute the 
 *default action* for the publish. There may be more than one way to add an item to your scene (for example
-in Maya you may want to either refence or import another maya file into your scene). In this case, click
+in Maya you may want to either reference or import another maya file into your scene). In this case, click
 the *actions* dropdown menu on the publish to see all available options.
 
 <center>
@@ -132,7 +132,7 @@ to hide publishes that have not been approved or where their associated review v
 
 For each application that the loader supports, there is an actions hook which implements which actions
 that are supported for that application. For example, with something like Maya, the default hook will
-implement the `reference`, `import` and `texture_node` actions, each carrying out specific maya commands
+implement the `reference`, `import` and `texture_node` actions, each carrying out specific Maya commands
 to bring content into the current Maya scene. As with all hooks, it is perfectly possible to override and change these, and it
 is also possible to create a hook that derives from the built in hook, making it easy to add additional actions
 to a built-in hook without having to duplicate lots of code.
@@ -222,15 +222,12 @@ class MyActions(HookBaseClass):
         path = self.get_publish_path(sg_publish_data)
         
         if name == "my_new_action":
+            # do some stuff here!
             
-        
         else:
             # call base class implementation
             super(MyActions, self).execute_action(name, params, sg_publish_data)
         
-        
-        if name == "texture_node":
-            self._create_texture_node(path, sg_publish_data)
                         
 ```
   
