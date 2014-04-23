@@ -147,7 +147,7 @@ use with a different publish type setup than the one that comes with the default
 By using inheritance in your hook, it would be possible to add additional actions to the default hooks like 
 this:
 
-```
+```python
 import sgtk
 import os
 
