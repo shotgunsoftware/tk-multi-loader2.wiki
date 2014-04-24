@@ -19,8 +19,8 @@ way which is reminiscent of a file system browser.
 
 ## Overview
 
-The loader consists of a tree view on the right hand side, a publish overview area in the middle
-and a collapsible details section on the right:
+The loader consists of a tree view on the left hand side, a publish overview area in the middle
+and a collapsible details section on the right.
 
 <center>
 <img src='images/overview.png' class='drop-shadow'>
