@@ -63,13 +63,18 @@ middle of the UI. Each item
 in this view represents the most recent item in a stream of publishes, so you may for example see 
 version 15 of a texture, meaning that there are 14 previous versions in the version history for that item.
 
+In addition to publishes, you will also see folder icons representing Shots, Sequences, Assets or other
+Shotgun entity types. If there is a thumbnail for an object, you will see it overlaid on top of the folder
+to make navigation quick and visual. Double clicking on a folder will navigate down into that folder in 
+the hierarchy.
+
 If you only want to view items of a certain type, you can use the *filter panel* on the bottom left
 to quickly hide or show publishes. You'll also see a summary next to each type in the list, indicating
 how many publishes of each type was found for the currently selected tree item.
 
 ### Bringing a publish into your scene
 
-If you want to bring a item into your scene, simply double click it and the loader will execute the 
+If you want to bring an item into your scene, simply double click it and the loader will execute the 
 *default action* for the publish. There may be more than one way to add an item to your scene (for example
 in Maya you may want to either reference or import another maya file into your scene). In this case, click
 the *actions* dropdown menu on the publish to see all available options.
@@ -78,13 +83,13 @@ the *actions* dropdown menu on the publish to see all available options.
 <img src='images/actions.png' class='drop-shadow'>
 </center>
 
-If you select a Shot or Asset folder object instead, there will be options to show that item in 
+If you select a Shot or Asset Folder object instead of a publish, there will be options to show that item in 
 Shotgun or in the File system.
 
 ### Working with older publishes
 
 If you open up the right hand side detail pane, you will see all the version history for your selected publish.
-This makes it possible to load in an older version is this is desirable - simple select it in the version history
+This makes it possible to load in an older version if this is desirable - simple select it in the version history
 and use its action menu to load it in, just like the publishes in the main view.
 
 ### Associated review
@@ -99,9 +104,13 @@ as playing back the associated review quicktime.
 
 ## Configuration
 
-The loader is highly configurable and you can set it up in many different ways. The two main areas of configuration is
-the setup of what to display in the tree view and how to control which actions. For technical details, please see the 
-configuration section further down in the documentation. This section gives a mere brief overview.
+The loader is highly configurable and you can set it up in many different ways. There are two main configuration areas:
+
+- Setting up what tabs and what content to display in the left hand side tree view.
+- Controlling which actions to display for different publishes and controlling what the actions actually do.
+
+The following sections will give a high level overview how you can configure the loader.
+For technical minutiae relating to the configuration, please see the separate section further down in the documentation. 
 
 ### The tree view
 
@@ -111,6 +120,11 @@ to control which items are being shown, and you can use the special keywords `{c
 `{context.step}`, `{context.task}` and `{context.user}` to scope a query based on the current context. Each of these 
 keywords will be replaced with the relevant context information, either `None`, if that part of the context is not
 populated or a standard Shotgun link dictionary containing the keys id, type and name. 
+
+By default, the loader will show assets and shots belonging to the current project. By reconfiguring, this could
+easily be extended to for example show items from other projects (or a specific asset library project for example).
+You could also for example use filters to only show items with certain approval status or group items by status or 
+by other Shotgun fields.
 
 ### Filtering publishes
 
