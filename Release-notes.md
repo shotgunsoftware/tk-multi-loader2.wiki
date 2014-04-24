@@ -3,6 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.6
+UI Polish and minor tweaks.
+
+*Details:*
+- Changed the copy in some of the hooks.
+- Fixed a typo in a tooltip.
+- Added a try/catch around the closeEvent() in the main dialog to ensure graceful exit.
+
 # v1.0.5
 Added maya import action.
 
@@ -20,6 +28,8 @@ Improved icons and information screens.
 
 # v1.0.0
 Candidate for official first release.
+
+
 
 
 
