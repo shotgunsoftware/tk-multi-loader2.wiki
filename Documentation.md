@@ -28,7 +28,7 @@ and a collapsible details section on the right.
 
 ### The tree view
 
-Use the tree view on the left to quickly locate the Shot or Asset or Task that your are looking for. 
+Use the tree view on the left to quickly locate the Shot, Asset or Task that you are looking for. 
 If you know the name of the item you are looking for, you can type it into the search area and only
 items matching your search phrase will be shown in the tree. 
 
@@ -76,7 +76,7 @@ how many publishes of each type was found for the currently selected tree item.
 
 If you want to bring an item into your scene, simply double click it and the loader will execute the 
 *default action* for the publish. There may be more than one way to add an item to your scene (for example
-in Maya you may want to either reference or import another maya file into your scene). In this case, click
+in Maya you may want to either reference or import another Maya file into your scene). In this case, click
 the *actions* dropdown menu on the publish to see all available options.
 
 <center>
@@ -89,14 +89,14 @@ Shotgun or in the File system.
 ### Working with older publishes
 
 If you open up the right hand side detail pane, you will see all the version history for your selected publish.
-This makes it possible to load in an older version if this is desirable - simple select it in the version history
+This makes it possible to load in an older version. If this is desirable - simply select it in the version history
 and use its action menu to load it in, just like the publishes in the main view.
 
 ### Associated review
 
 If a publish has an associated review version, you will see a play button appearing in the detail pane. Clicking
 this will launch screening room in a web page, allowing you to quickly see or add notes to the version, as well
-as playing back the associated review quicktime. 
+as playing back the associated review Quicktime. 
 
 <center>
 <img src='images/screening_room.png' class='drop-shadow'>
@@ -114,8 +114,8 @@ For technical minutiae relating to the configuration, please see the separate se
 
 ### The tree view
 
-The treeview is highly configurable and you can control the content of the various tabs using standard Shotgun filter
-syntax. Each tab consists of a single shotgun query which is grouped into a hierarchy. You can add arbitrary filters
+The tree view is highly configurable and you can control the content of the various tabs using standard Shotgun filter
+syntax. Each tab consists of a single Shotgun API query which is grouped into a hierarchy. You can add arbitrary filters
 to control which items are being shown, and you can use the special keywords `{context.entity}`, `{context.project}`,
 `{context.step}`, `{context.task}` and `{context.user}` to scope a query based on the current context. Each of these 
 keywords will be replaced with the relevant context information, either `None`, if that part of the context is not
@@ -128,13 +128,13 @@ by other Shotgun fields.
 
 ### Filtering publishes
 
-It is possible to apply a shotgun filter to the publish query that the loader carries out when it loads
+It is possible to apply a Shotgun filter to the publish query that the loader carries out when it loads
 publish data from Shotgun. This is controlled via the `publish_filters` parameter and can be used for example
 to hide publishes that have not been approved or where their associated review version has not been approved.  
 
 ### Managing actions
 
-For each application that the loader supports, there is an actions hook which implements which actions
+For each application that the loader supports, there is an actions hook which implements the actions
 that are supported for that application. For example, with something like Maya, the default hook will
 implement the `reference`, `import` and `texture_node` actions, each carrying out specific Maya commands
 to bring content into the current Maya scene. As with all hooks, it is perfectly possible to override and change these, and it
