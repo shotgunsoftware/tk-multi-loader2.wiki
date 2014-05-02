@@ -1,10 +1,6 @@
 The purpose of the loader is to make it easy to navigate *Published Files* in Shotgun and add these 
 published files to your open scene.
 
-<center>
-<iframe src="//www.youtube.com/embed/5N2vtofcXiQ?rel=0" width="600" height="400"  frameborder="0" allowfullscreen class="drop-shadow"></iframe>
-</center>
-
 ### Where do publishes come from?
 
 Publishes are records in Shotgun, each representing a file on disk or a sequence of files (like a sequence 
