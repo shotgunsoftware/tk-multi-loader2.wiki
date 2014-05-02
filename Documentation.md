@@ -137,16 +137,43 @@ to hide publishes that have not been approved or where their associated review v
 For each application that the loader supports, there is an actions hook which implements the actions
 that are supported for that application. For example, with something like Maya, the default hook will
 implement the `reference`, `import` and `texture_node` actions, each carrying out specific Maya commands
-to bring content into the current Maya scene. As with all hooks, it is perfectly possible to override and change these, and it
-is also possible to create a hook that derives from the built in hook, making it easy to add additional actions
+to bring content into the current Maya scene. As with all hooks, it is perfectly possible to override and change these, 
+and it is also possible to create a hook that derives from the built in hook, making it easy to add additional actions
 to a built-in hook without having to duplicate lots of code.
 
-Once you have defined a list of actions in a hook, you can then bind these actions to Publish File types. For 
+Once you have defined a list of actions in your actions hook, you can then bind these actions to Publish File types. For 
 example, if you have a Publish File type in your pipeline named "Maya Scene" you can bind this in the configuration
 to the `reference` and `import` actions that are defined in the hook. By doing this, Toolkit will add a reference
 and an import action to each Maya Scene publish that is being shown. Separating the Publish Types from the actual 
 hook like this makes it easier to reconfigure the loader for 
 use with a different publish type setup than the one that comes with the default configuration.  
+
+The loader uses Toolkit's second generation hooks interface, allowing for greater flexibility. This hook format
+uses an improved syntax. You can see this in the default configuration settings that are installed for the loader,
+looking something like this:
+
+```
+actions_hook: '{self}/tk-maya_actions.py'
+```
+
+The `{self}` keyword tells Toolkit to look in the app `hooks` folder for the hook. If you are overriding this hook
+with your implementation, change the value to `{config}/loader/my_hook.py`. This will tell Toolkit to use a hook called
+`hooks/loader/my_hook.py` in your configuration folder.
+
+Another second generation hooks feature that the loader is using is that hooks no longer need to have an `execute()`
+method. Instad, a hook is more like a normal class and can contain a collection of methods that all makes sense to 
+group together. In the case of the loader, your actions hook will need to implement the following two methods:
+
+```
+def generate_actions(self, sg_publish_data, actions, ui_area)
+def execute_action(self, name, params, sg_publish_data)
+```
+
+For more information, please see the hook files that come with the app. The hooks also take advantage of inheritance,
+meaning that you don't need to override everything in the hook, but can more easily extend or augment the default hook
+in various ways, making hooks easier to manage.
+
+LINKBOX_DOC:5#The%20hook%20data%20type:Learn more about the second gen hook format here.
 
 By using inheritance in your hook, it would be possible to add additional actions to the default hooks like 
 this:
@@ -246,4 +273,5 @@ action_mappings:
 
 By deriving from the hook as shown above, the custom hook code only need to contain the actual added 
 business logic which makes it easier to maintain and update.
+
 
