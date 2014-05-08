@@ -3,6 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.7
+Bug fixes and UI improvements.
+
+*Details:*
+- Added 3dsmax reference action (XRef Scene) and modified the existing import action to perform a merge.
+- Fixed incorrect sort order in publish history.
+- Show publish name and type when in "show subfolders" mode to match default display behavior.
+- Fixed broken photoshop "open file" action.
+
 # v1.0.6
 UI Polish and minor tweaks.
 
