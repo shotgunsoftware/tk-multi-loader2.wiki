@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.1.0
+Updated to use v2.x of the Shotgun Utils framework and v1.x of the QT Widgets framework. Added an option to disable thumbnail loading.
+
 # v1.0.7
 Bug fixes and UI improvements.
 
@@ -37,6 +40,8 @@ Improved icons and information screens.
 
 # v1.0.0
 Candidate for official first release.
+
+
 
 
 
