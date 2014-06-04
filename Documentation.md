@@ -1,17 +1,17 @@
-The purpose of the loader is to make it easy to navigate *Published Files* in Shotgun and add these 
+The purpose of the loader is to make it easy to navigate *Published Files* in Shotgun and add these
 published files to your open scene.
 
 ### Where do publishes come from?
 
-Publishes are records in Shotgun, each representing a file on disk or a sequence of files (like a sequence 
+Publishes are records in Shotgun, each representing a file on disk or a sequence of files (like a sequence
 of images for example). Publishes can be created by any application, but are typically created in Toolkit
-by a Publishing App, such as our Multi Publish App. 
+by a Publishing App, such as our Multi Publish App.
 
 LINKBOX_APP:shotgunsoftware/tk-multi-publish:Toolkit Multi Publish.
 
 Once the publishes have been created, they can be loaded in by other people in the pipeline. This is
-where the loader comes in. The loader will let you browse the publishes stored inside Shotgun in a 
-way which is reminiscent of a file system browser. 
+where the loader comes in. The loader will let you browse the publishes stored inside Shotgun in a
+way which is reminiscent of a file system browser.
 
 ## Overview
 
@@ -24,9 +24,9 @@ and a collapsible details section on the right.
 
 ### The tree view
 
-Use the tree view on the left to quickly locate the Shot, Asset or Task that you are looking for. 
+Use the tree view on the left to quickly locate the Shot, Asset or Task that you are looking for.
 If you know the name of the item you are looking for, you can type it into the search area and only
-items matching your search phrase will be shown in the tree. 
+items matching your search phrase will be shown in the tree.
 
 <center>
 <img src='images/search.png' class='drop-shadow'>
@@ -35,7 +35,7 @@ items matching your search phrase will be shown in the tree.
 As soon as you start typing, a blue bar
 will be shown around the tree, indicating that you are no longer viewing the full tree, but a subset
 of the items in the tree, based on your search phrase. All nodes in the tree will be automatically
-expanded as you start searching. For convenience, if you right click the tree, you'll find options 
+expanded as you start searching. For convenience, if you right click the tree, you'll find options
 to expand or collapse all nodes in the tree.
 
 ### Navigation
@@ -47,21 +47,21 @@ On top of the tree view, you'll find three navigation buttons.
 </center>
 
 If you click the home button, the loader will automatically navigate to the Shot or Asset
-representing your current work area. This is handy if you want to quickly load something that 
+representing your current work area. This is handy if you want to quickly load something that
 relates to the work you are currently doing. On startup, this is also the location the loader
-will show by default. When you select different items in the tree view, a history is built up over time. 
-This can be navigated using the back and forward buttons, just like a browser. 
+will show by default. When you select different items in the tree view, a history is built up over time.
+This can be navigated using the back and forward buttons, just like a browser.
 
 ### Looking at publishes
 
-Once you select an item in the tree, the available publishes will be shown in the publish area in the 
+Once you select an item in the tree, the available publishes will be shown in the publish area in the
 middle of the UI. Each item
-in this view represents the most recent item in a stream of publishes, so you may for example see 
+in this view represents the most recent item in a stream of publishes, so you may for example see
 version 15 of a texture, meaning that there are 14 previous versions in the version history for that item.
 
 In addition to publishes, you will also see folder icons representing Shots, Sequences, Assets or other
 Shotgun entity types. If there is a thumbnail for an object, you will see it overlaid on top of the folder
-to make navigation quick and visual. Double clicking on a folder will navigate down into that folder in 
+to make navigation quick and visual. Double clicking on a folder will navigate down into that folder in
 the hierarchy.
 
 If you only want to view items of a certain type, you can use the *filter panel* on the bottom left
@@ -70,7 +70,7 @@ how many publishes of each type was found for the currently selected tree item.
 
 ### Bringing a publish into your scene
 
-If you want to bring an item into your scene, simply double click it and the loader will execute the 
+If you want to bring an item into your scene, simply double click it and the loader will execute the
 *default action* for the publish. There may be more than one way to add an item to your scene (for example
 in Maya you may want to either reference or import another Maya file into your scene). In this case, click
 the *actions* dropdown menu on the publish to see all available options.
@@ -79,7 +79,7 @@ the *actions* dropdown menu on the publish to see all available options.
 <img src='images/actions.png' class='drop-shadow'>
 </center>
 
-If you select a Shot or Asset Folder object instead of a publish, there will be options to show that item in 
+If you select a Shot or Asset Folder object instead of a publish, there will be options to show that item in
 Shotgun or in the File system.
 
 ### Working with older publishes
@@ -92,7 +92,7 @@ and use its action menu to load it in, just like the publishes in the main view.
 
 If a publish has an associated review version, you will see a play button appearing in the detail pane. Clicking
 this will launch screening room in a web page, allowing you to quickly see or add notes to the version, as well
-as playing back the associated review Quicktime. 
+as playing back the associated review Quicktime.
 
 <center>
 <img src='images/screening_room.png' class='drop-shadow'>
@@ -106,21 +106,50 @@ The loader is highly configurable and you can set it up in many different ways. 
 - Controlling which actions to display for different publishes and controlling what the actions actually do.
 
 The following sections will give a high level overview how you can configure the loader.
-For technical minutiae relating to the configuration, please see the separate section further down in the documentation. 
+For technical minutiae relating to the configuration, please see the separate section further down in the documentation.
 
 ### The tree view
 
 The tree view is highly configurable and you can control the content of the various tabs using standard Shotgun filter
 syntax. Each tab consists of a single Shotgun API query which is grouped into a hierarchy. You can add arbitrary filters
 to control which items are being shown, and you can use the special keywords `{context.entity}`, `{context.project}`,
-`{context.step}`, `{context.task}` and `{context.user}` to scope a query based on the current context. Each of these 
+`{context.step}`, `{context.task}` and `{context.user}` to scope a query based on the current context. Each of these
 keywords will be replaced with the relevant context information, either `None`, if that part of the context is not
-populated or a standard Shotgun link dictionary containing the keys id, type and name. 
+populated or a standard Shotgun link dictionary containing the keys id, type and name.
 
 By default, the loader will show assets and shots belonging to the current project. By reconfiguring, this could
 easily be extended to for example show items from other projects (or a specific asset library project for example).
-You could also for example use filters to only show items with certain approval status or group items by status or 
-by other Shotgun fields.
+You could also for example use filters to only show items with certain approval status or group items by status or
+by other Shotgun fields. Below are some sample configuration settings illustrating how you could set up your tree
+view tabs:
+
+```yaml
+# An asset library tab which shows assets from a specific
+# Shotgun project
+caption: Asset Library
+entity_type: Asset
+hierarchy: [sg_asset_type, code]
+filters:
+- [project, is, {type: Project, id: 123}]
+
+# Approved shots from the current project
+caption: Shots
+hierarchy: [project, sg_sequence, code]
+entity_type: Shot
+filters:
+- [project, is, '{context.project}']
+- [sg_status_list, is, fin]
+
+# All assets for which the current user has tasks assigned
+caption: Assets
+entity_type: Task
+hierarchy: [entity.Asset.sg_asset_type, entity, content]
+filters:
+- [entity, is_not, null]
+- [entity, type_is, Asset]
+- [task_assignees, is, '{context.user}']
+- [project, is, '{context.project}']
+```
 
 ### Filtering publishes
 
@@ -133,15 +162,15 @@ to hide publishes that have not been approved or where their associated review v
 For each application that the loader supports, there is an actions hook which implements the actions
 that are supported for that application. For example, with something like Maya, the default hook will
 implement the `reference`, `import` and `texture_node` actions, each carrying out specific Maya commands
-to bring content into the current Maya scene. As with all hooks, it is perfectly possible to override and change these, 
+to bring content into the current Maya scene. As with all hooks, it is perfectly possible to override and change these,
 and it is also possible to create a hook that derives from the built in hook, making it easy to add additional actions
 to a built-in hook without having to duplicate lots of code.
 
-Once you have defined a list of actions in your actions hook, you can then bind these actions to Publish File types. For 
+Once you have defined a list of actions in your actions hook, you can then bind these actions to Publish File types. For
 example, if you have a Publish File type in your pipeline named "Maya Scene" you can bind this in the configuration
 to the `reference` and `import` actions that are defined in the hook. By doing this, Toolkit will add a reference
-and an import action to each Maya Scene publish that is being shown. Separating the Publish Types from the actual 
-hook like this makes it easier to reconfigure the loader for 
+and an import action to each Maya Scene publish that is being shown. Separating the Publish Types from the actual
+hook like this makes it easier to reconfigure the loader for
 use with a different publish type setup than the one that comes with the default configuration.  
 
 The loader uses Toolkit's second generation hooks interface, allowing for greater flexibility. This hook format
@@ -157,7 +186,7 @@ with your implementation, change the value to `{config}/loader/my_hook.py`. This
 `hooks/loader/my_hook.py` in your configuration folder.
 
 Another second generation hooks feature that the loader is using is that hooks no longer need to have an `execute()`
-method. Instad, a hook is more like a normal class and can contain a collection of methods that all makes sense to 
+method. Instad, a hook is more like a normal class and can contain a collection of methods that all makes sense to
 group together. In the case of the loader, your actions hook will need to implement the following two methods:
 
 ```
@@ -171,7 +200,7 @@ in various ways, making hooks easier to manage.
 
 LINKBOX_DOC:5#The%20hook%20data%20type:Learn more about the second gen hook format here.
 
-By using inheritance in your hook, it would be possible to add additional actions to the default hooks like 
+By using inheritance in your hook, it would be possible to add additional actions to the default hooks like
 this:
 
 ```python
@@ -183,39 +212,39 @@ import os
 HookBaseClass = sgtk.get_hook_baseclass()
 
 class MyActions(HookBaseClass):
-        
+
     def generate_actions(self, sg_publish_data, actions, ui_area):
         """
         Returns a list of action instances for a particular publish.
         This method is called each time a user clicks a publish somewhere in the UI.
         The data returned from this hook will be used to populate the actions menu for a publish.
-    
+
         The mapping between Publish types and actions are kept in a different place
         (in the configuration) so at the point when this hook is called, the loader app
         has already established *which* actions are appropriate for this object.
-        
-        The hook should return at least one action for each item passed in via the 
+
+        The hook should return at least one action for each item passed in via the
         actions parameter.
-        
+
         This method needs to return detailed data for those actions, in the form of a list
         of dictionaries, each with name, params, caption and description keys.
-        
-        Because you are operating on a particular publish, you may tailor the output 
+
+        Because you are operating on a particular publish, you may tailor the output
         (caption, tooltip etc) to contain custom information suitable for this publish.
-        
-        The ui_area parameter is a string and indicates where the publish is to be shown. 
-        - If it will be shown in the main browsing area, "main" is passed. 
+
+        The ui_area parameter is a string and indicates where the publish is to be shown.
+        - If it will be shown in the main browsing area, "main" is passed.
         - If it will be shown in the details area, "details" is passed.
-        - If it will be shown in the history area, "history" is passed. 
-        
-        Please note that it is perfectly possible to create more than one action "instance" for 
-        an action! You can for example do scene introspection - if the action passed in 
+        - If it will be shown in the history area, "history" is passed.
+
+        Please note that it is perfectly possible to create more than one action "instance" for
+        an action! You can for example do scene introspection - if the action passed in
         is "character_attachment" you may for example scan the scene, figure out all the nodes
         where this object can be attached and return a list of action instances:
-        "attach to left hand", "attach to right hand" etc. In this case, when more than 
-        one object is returned for an action, use the params key to pass additional 
+        "attach to left hand", "attach to right hand" etc. In this case, when more than
+        one object is returned for an action, use the params key to pass additional
         data into the run_action hook.
-        
+
         :param sg_publish_data: Shotgun data dictionary with all the standard publish fields.
         :param actions: List of action strings which have been defined in the app configuration.
         :param ui_area: String denoting the UI Area (see above).
@@ -224,40 +253,40 @@ class MyActions(HookBaseClass):
 
         # get the actions from the base class first
         action_instances = super(MyActions, self).generate_actions(sg_publish_data, actions, ui_area)
-        
+
         if "my_new_action" in actions:
-            action_instances.append( {"name": "my_new_action", 
+            action_instances.append( {"name": "my_new_action",
                                       "params": None,
-                                      "caption": "My New Action", 
+                                      "caption": "My New Action",
                                       "description": "My New Action."} )
-    
+
         return action_instances
-                
+
 
     def execute_action(self, name, params, sg_publish_data):
         """
         Execute a given action. The data sent to this be method will
         represent one of the actions enumerated by the generate_actions method.
-        
+
         :param name: Action name string representing one of the items returned by generate_actions.
         :param params: Params data, as specified by generate_actions.
         :param sg_publish_data: Shotgun data dictionary with all the standard publish fields.
         :returns: No return value expected.
         """
-        
+
         # resolve local path to publish via central method
         path = self.get_publish_path(sg_publish_data)
-        
+
         if name == "my_new_action":
             # do some stuff here!
-            
+
         else:
             # call base class implementation
             super(MyActions, self).execute_action(name, params, sg_publish_data)
-        
-                        
+
+
 ```
-  
+
 We could then bind this new action to a set of publish types in the configuration:
 
 ```yaml
@@ -267,7 +296,5 @@ action_mappings:
   Rendered Image: [texture_node]
 ```
 
-By deriving from the hook as shown above, the custom hook code only need to contain the actual added 
+By deriving from the hook as shown above, the custom hook code only need to contain the actual added
 business logic which makes it easier to maintain and update.
-
-
