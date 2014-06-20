@@ -157,6 +157,26 @@ It is possible to apply a Shotgun filter to the publish query that the loader ca
 publish data from Shotgun. This is controlled via the `publish_filters` parameter and can be used for example
 to hide publishes that have not been approved or where their associated review version has not been approved.  
 
+### Help, no actions are showing up!
+
+The loader comes with a number of different *actions* for each engine. For example, in the case of Nuke, there are two
+actions: "import script" and "create read node". Actions are defined in hooks, meaning that you can modify their behaviour
+or add additional actions if you wanted to. Then, in the configuration for the loader, you can bind these actions
+to certain *publish types* you have. Binding an action to a publish type basically means
+that the action will appear on the actions menu for all items of that type inside the loader.
+
+As an example, by default, the mappings for Nuke are set up like this:
+
+```
+action_mappings:
+  Nuke Script: [script_import]
+  Rendered Image: [read_node]
+```
+
+If you are finding that no action menus are showing up, it may be because you have chosen different names for the
+publish types that you are using. In that case, go into the config and add those types in order to have them show up
+inside the loader.
+
 ### Managing actions
 
 For each application that the loader supports, there is an actions hook which implements the actions
