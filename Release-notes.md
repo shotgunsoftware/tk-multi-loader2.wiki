@@ -13,6 +13,7 @@ Updated to use v2.x of the Shotgun Utils framework and v1.x of the QT Widgets fr
 Bug fixes and UI improvements.
 
 *Details:*
+
 - Added 3dsmax reference action (XRef Scene) and modified the existing import action to perform a merge.
 - Fixed incorrect sort order in publish history.
 - Show publish name and type when in "show subfolders" mode to match default display behavior.
