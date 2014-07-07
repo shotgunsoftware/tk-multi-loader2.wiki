@@ -6,7 +6,7 @@ questions about a particular release, don't hesitate to contact our support team
 # v1.2.0
 Various minor improvements and bug fixes
 
-Details:
+*Details:*
 
 
 - Added right-click refresh buttons in views.
