@@ -3,8 +3,46 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
-# v1.1.1
-Added Houdini support with a merge action.
+# v1.2.0
+Various minor improvements and bug fixes
+
+Details:
+
+
+- Added right-click refresh buttons in views.
+- History UI and main UI now pass consisfent shotgun data to actions hook
+- Multi entity link field values now formatted better.
+- Changed the display name from "Publish Loader" to just "Loader"
+- Added houdini default hooks and merge support for hip files.
+- Fixes a bug causing duplicates to show up in the type list. 
+Previously, the type list showed a raw dump of the shotgun data. This
+meant that if you had two types in this list both named "maya anim", you
+would have two "maya anim" entries showing up, which is confusing. This
+is common if you still use the tank types (or in some cases have
+converted from from the tank types). This change collapses type entries
+with the same name down to a single entry.
+- Unix timestamps are now converted before being passed to hook. 
+The unix timestamp handling is to mitigate various shortcomings in the
+QT/PySide/SG API serialization capabilities and means that all time
+stamps in the model data are cached as unix timestamps (number of
+seconds since 1 Jan 1970 in UTC time zone -
+http://en.wikipedia.org/wiki/Unix_time). This means that all data
+currently being returned by the sg model comes back with this time data
+format rather than the standard SG Time stamp. (there is no easy way to
+slap an interface around the return data). This fix converts these unix timestamps back to sg timestamps prior to passing shotgun data to the action hooks, making it more familiar for TDs and developers.
+- Fixed pixmap:scaled errors.
+- Version history now constrains by task and project. 
+When displaying the version history based on an existing publish,
+the associated fields to display are now determined based on more
+commonality than before - previously, it was only name, type and
+associated entity. With this change, project and task are also included.
+This means that you can have two publishes with the same type and same
+name for the same shot, but with different tasks associated, and the
+loader will treat their version histories as completely independent.
+- Added support for per-profile publish filters. Adds a new
+parameter to the config such that you can specify a publish filter for
+each tab on the left hand side.
+
 
 # v1.1.0
 Updated to use v2.x of the Shotgun Utils framework and v1.x of the QT Widgets framework. Added an option to disable thumbnail loading.
@@ -44,7 +82,6 @@ Improved icons and information screens.
 
 # v1.0.0
 Candidate for official first release.
-
 
 
 
