@@ -3,6 +3,17 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.3.0
+Added Mari support
+
+*Details:*
+
+- Mari hooks now support loading published geometry into Mari
+- Maya hooks add support for loading Mari UDIM textures into Maya 2015
+- Added an 'open_publish' method to the app that opens the loader in a modal 'file-open' mode. This allows an artist to select a publish and then click the 'Open' button which will return the selected publish to the calling code. This is used by the new Mari New Project command.
+- Updated to require core v0.14.66
+
+
 # v1.2.1
 Fixed a bug causing publishes with the same name and type but with different tasks to be obscured in the main view.
 
@@ -85,6 +96,8 @@ Improved icons and information screens.
 
 # v1.0.0
 Candidate for official first release.
+
+
 
 
 
