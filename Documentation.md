@@ -318,3 +318,27 @@ action_mappings:
 
 By deriving from the hook as shown above, the custom hook code only need to contain the actual added
 business logic which makes it easier to maintain and update.
+
+## Reference
+
+The following methods are available on the app instance.
+
+### open_publish()
+Presents an 'Open File' style version of the Loader that allows the user to select a publish.  The selected publish is then returned.  The normal actions configured for the app are not permitted when run in this mode.
+
+app.open_publish( `str` **title**, `str` **action**, `list` **publish_types** )
+
+**Parameters and Return Value**
+* `str` **title** - The title to be displayed in the open publish dialog.
+* `str` **action** - The name of the action to be used for the 'open' button.
+* `list` **publish_types** - A list of publish types to use to filter the available list of publishes.  If this is empty/None then all publishes will be shown.
+* **Returns:** A list of Shotgun entity dictionaries that were selected by the user.
+
+**Example**
+
+```python
+>>> engine = sgtk.platform.current_engine()
+>>> loader_app = engine.apps.get["tk-multi-loader2"]
+>>> selected = loader_app.open_publish("Select Geometry Cache", "Select", ["Alembic Cache"])
+>>> print selected
+```
