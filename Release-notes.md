@@ -3,6 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.3.1
+Minor improvements for the Open Publish version of the Loader UI
+
+*Details:*
+
+- Actions defined for the main loader are no longer available when just opening a publish
+- Double-click on a publish or publish version will now perform the default open action
+
+
 # v1.3.0
 Added Mari support
 
@@ -96,6 +105,8 @@ Improved icons and information screens.
 
 # v1.0.0
 Candidate for official first release.
+
+
 
 
 
