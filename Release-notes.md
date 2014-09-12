@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.3.2
+#23021: 3DS Max Engine w/MaxPlus
+
 # v1.3.1
 Minor improvements for the Open Publish version of the Loader UI
 
@@ -105,6 +108,8 @@ Improved icons and information screens.
 
 # v1.0.0
 Candidate for official first release.
+
+
 
 
 
