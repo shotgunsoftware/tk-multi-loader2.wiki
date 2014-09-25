@@ -126,4 +126,16 @@ Candidate for official first release.
 
 
 
+# v1.4.0
+Updated Photoshop action to Add as a Layer
+
+*Details:*
+
+- It is now possible to load another PSD, PSB or image in the current Photoshop document.
+- The loaded media is embedded in a new layer.
+- This works in all supported versions of Photoshop.
+
+
+
+
 
