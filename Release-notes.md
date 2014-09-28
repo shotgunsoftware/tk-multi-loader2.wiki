@@ -4,7 +4,7 @@ bugs we have fixed, features we have added and things that may have changed. If 
 questions about a particular release, don't hesitate to contact our support team!
 
 # v1.3.2
-#23021: 3DS Max Engine w/MaxPlus
+Added support for the new 3DS Max Engine supporting MaxPlus and version 2015.
 
 # v1.3.1
 Minor improvements for the Open Publish version of the Loader UI
