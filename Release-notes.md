@@ -3,6 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.4.1
+Fix 3ds Max when merging objects
+
+*Details:*
+
+Fixes crashing issues relating to qt dialogs and max modal.
+
+
 # v1.3.2
 Added support for the new 3DS Max Engine supporting MaxPlus and Max version 2015.
 
@@ -134,6 +142,8 @@ Updated Photoshop action to Add as a Layer
 - It is now possible to load another PSD, PSB or image in the current Photoshop document.
 - The loaded media is embedded in a new layer.
 - This works in all supported versions of Photoshop.
+
+
 
 
 
