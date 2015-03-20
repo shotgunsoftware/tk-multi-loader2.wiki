@@ -47,7 +47,7 @@ Various minor improvements and bug fixes
 
 
 - Added right-click refresh buttons in views.
-- History UI and main UI now pass consisfent shotgun data to actions hook
+- History UI and main UI now pass consistent shotgun data to actions hook
 - Multi entity link field values now formatted better.
 - Changed the display name from "Publish Loader" to just "Loader"
 - Added houdini default hooks and merge support for hip files.
