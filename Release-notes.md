@@ -7,6 +7,7 @@ questions about a particular release, don't hesitate to contact our support team
 Added a list view mode for more compact browsing.
 
 *Details:*
+
 This adds a new mode for the main publish view. More compact than the thumbnail mode, this allows for fast vertical browsing of larger lists of items.
 
 
