@@ -64,6 +64,22 @@ Shotgun entity types. If there is a thumbnail for an object, you will see it ove
 to make navigation quick and visual. Double clicking on a folder will navigate down into that folder in
 the hierarchy.
 
+<center>
+<img src='images/thumb_view.png' class='drop-shadow'>
+</center>
+
+There are two viewing modes. The thumbnail mode is great when you are visually browsing, for example
+looking for a texture. You can quickly eyeball the list and use the zoom handle to zoom in and out 
+quickly.
+
+<center>
+<img src='images/list_view.png' class='drop-shadow'>
+</center>
+
+If you are browsing something less visual than textures, for example Nuke scripts or Maya files, you can use the list 
+view instead of the thumbnail view. This mode provides you with some more information and is also 
+more compact, allowing you to quickly scroll through lots of items.
+
 If you only want to view items of a certain type, you can use the *filter panel* on the bottom left
 to quickly hide or show publishes. You'll also see a summary next to each type in the list, indicating
 how many publishes of each type was found for the currently selected tree item.
