@@ -9,10 +9,6 @@ Added additional file formats to the default nuke hook.
 # v1.5.1
 Added psd to the list of supported file extensions in the default nuke hook.
 
-*Details:*
-
-
-
 
 # v1.5.0
 Added a list view mode for more compact browsing.
@@ -20,8 +16,6 @@ Added a list view mode for more compact browsing.
 *Details:*
 
 This adds a new mode for the main publish view. More compact than the thumbnail mode, this allows for fast vertical browsing of larger lists of items.
-
-
 
 
 # v1.4.2
