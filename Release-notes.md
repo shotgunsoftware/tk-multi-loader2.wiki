@@ -13,23 +13,6 @@ Added an improved publish quick-filter UI
 - Fixed an issue with the selection clearing at exit, which was causing errors in Maya.
 
 
-# v1.6.1
-Added an improved publish quick-filter UI
-
-*Details:*
-
-- Adds a case insensitive quickfilter UI which lets a user quickly cull the list of publishes based on an expression.
-- Tweaked the nuke publish hook so that it handles upper case file extensions.
-- Fixed an issue with the selection clearing at exit, which was causing errors in Maya.
-
-
-# v1.6.0
-Added a publish quick-filter UI
-
-*Details:*
-
-- Adds a quickfilter UI which lets a user quickly cull the list of publishes based on an expression.
-- Tweaked the nuke publish hook so that it handles upper case file extensions.\m- Fixed an issue with the selection clearing at exit, which was causing errors in Maya.
 
 
 # v1.5.2
