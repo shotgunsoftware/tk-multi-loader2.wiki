@@ -3,6 +3,16 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.6.2
+Added an improved publish quick-filter UI
+
+*Details:*
+
+- Adds a case insensitive quickfilter UI which lets a user quickly cull the list of publishes based on an expression.
+- Tweaked the nuke publish hook so that it handles upper case file extensions.
+- Fixed an issue with the selection clearing at exit, which was causing errors in Maya.
+
+
 # v1.6.1
 Added an improved publish quick-filter UI
 
@@ -179,6 +189,8 @@ Updated Photoshop action to Add as a Layer
 - It is now possible to load another PSD, PSB or image in the current Photoshop document.
 - The loaded media is embedded in a new layer.
 - This works in all supported versions of Photoshop.
+
+
 
 
 
