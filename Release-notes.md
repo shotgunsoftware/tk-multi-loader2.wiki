@@ -4,7 +4,7 @@ bugs we have fixed, features we have added and things that may have changed. If 
 questions about a particular release, don't hesitate to contact our support team!
 
 # v1.7.0
-Faster loading of thumbnails
+Improved thumbnail performance - NOTE - this change is coupled with v2.4.0 of the shotgun-utils framework and will not run correctly without it. Make sure you accept the v2.4.0 framework update when prompted as part of the app update.
 
 *Details:*
 
