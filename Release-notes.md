@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.7.1
+Show task information for publishes in the list view.
+
 # v1.7.0
 Improved thumbnail performance - NOTE - this change is coupled with v2.4.0 of the shotgun-utils framework and will not run correctly without it. When the app update asks you if you want to install v2.4.0 of the shotgun utils framework, please make sure to accept the update.
 
@@ -180,6 +183,8 @@ Updated Photoshop action to Add as a Layer
 - It is now possible to load another PSD, PSB or image in the current Photoshop document.
 - The loaded media is embedded in a new layer.
 - This works in all supported versions of Photoshop.
+
+
 
 
 
