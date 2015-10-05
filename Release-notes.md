@@ -4,13 +4,9 @@ bugs we have fixed, features we have added and things that may have changed. If 
 questions about a particular release, don't hesitate to contact our support team!
 
 # v1.7.3
-**2015-Sep-29**
-
-The  hook is now also applied to the version history view.
+The 'filter_publishes' hook is now also applied to the version history view.
 
 # v1.7.2
-**2015-Sep-23**
-
 Allow access to the status (sg_status_list) field in a filter_publishes hook
 
 # v1.7.1
