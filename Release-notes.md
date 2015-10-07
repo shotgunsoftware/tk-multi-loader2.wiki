@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.7.4
+This fixes an issue where a tile would be missing in the loader if the user who created the shot or asset had been deleted.
+
 # v1.7.3
 The 'filter_publishes' hook is now also applied to the version history view.
 
