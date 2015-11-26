@@ -3,6 +3,11 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.9.1
+**2015-Nov-26**
+
+Fixed a minor regression causing some updates in nuke to not appear in the UI.
+
 # v1.9.0
 **2015-Nov-23**
 
@@ -202,6 +207,8 @@ Updated Photoshop action to Add as a Layer
 - It is now possible to load another PSD, PSB or image in the current Photoshop document.
 - The loaded media is embedded in a new layer.
 - This works in all supported versions of Photoshop.
+
+
 
 
 
