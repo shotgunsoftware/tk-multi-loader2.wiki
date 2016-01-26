@@ -3,10 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.10.2
+**2016-Jan-25**
+
+Adds support for loading Alembic caches into Nuke.
+
 # v1.10.1
 **2016-Jan-22**
 
-Added support for loading alembic caches
+Adds support for loading Alembic caches into Houdini.
 
 # v1.10.0
 **2016-Jan-15**
