@@ -3,6 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.11.1
+**2016-Mar-9**
+
+Only allows Alembic imports in Max 2016+.
+
+*Details:*
+
+Native Alembic support was added to 3ds Max in the 2016 release. As a result, we have to exclude pre-2016 versions of 3ds Max from Alembic support.
+
 # v1.11.0
 **2016-Mar-3**
 
