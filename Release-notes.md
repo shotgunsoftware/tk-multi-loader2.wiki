@@ -6,12 +6,15 @@ questions about a particular release, don't hesitate to contact our support team
 # v1.11.2
 **2016-Mar-23**
 
-fixes no
+fixes `No data retrievers registered` warnings
 
 *Details:*
 
 The background task manager that uses the CachedShotgunSchema was not registered which generated the following warning if the schema cache did not exist:
 
+```
+Shotgun Warning: No data retrievers registered with this schema manager. Cannot load shotgun schema
+```
  
 The background task manager is now registered correctly.
 
