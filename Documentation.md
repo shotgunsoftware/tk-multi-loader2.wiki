@@ -128,7 +128,7 @@ For technical minutiae relating to the configuration, please see the separate se
 
 The tree view is highly configurable and you can control the content of the various tabs using standard Shotgun filter
 syntax. Each tab consists of a single Shotgun API query which is grouped into a hierarchy. You can add arbitrary filters
-to control which items are being shown, and you can use the special keywords `{context.entity}`, `{context.project}`,
+to control which items are being shown, and you can use the special keywords `{context.entity}`, `{context.project}`, `{context.project.id}`, 
 `{context.step}`, `{context.task}` and `{context.user}` to scope a query based on the current context. Each of these
 keywords will be replaced with the relevant context information, either `None`, if that part of the context is not
 populated or a standard Shotgun link dictionary containing the keys id, type and name.
