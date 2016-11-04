@@ -84,12 +84,14 @@ If you only want to view items of a certain type, you can use the *filter panel*
 to quickly hide or show publishes. You'll also see a summary next to each type in the list, indicating
 how many publishes of each type was found for the currently selected tree item.
 
-### Bringing a publish into your scene
+### Bringing one or multiple publishes into your scene
 
 If you want to bring an item into your scene, simply double click it and the loader will execute the
 *default action* for the publish. There may be more than one way to add an item to your scene (for example
 in Maya you may want to either reference or import another Maya file into your scene). In this case, click
-the *actions* dropdown menu on the publish to see all available options.
+the *actions* dropdown menu or right click anywhere on the publish to see all available options.
+
+If you want to bring multiple items into your scene, select multiple elements and right-click any item in the selection to show the *actions* pop-up menu. Note that only the actions that can be applied on every item in the selection will be shown.
 
 <center>
 <img src='images/actions.png' class='drop-shadow'>
@@ -101,8 +103,7 @@ Shotgun or in the File system.
 ### Working with older publishes
 
 If you open up the right hand side detail pane, you will see all the version history for your selected publish.
-This makes it possible to load in an older version. If this is desirable - simply select it in the version history
-and use its action menu to load it in, just like the publishes in the main view.
+This makes it possible to load in an older version. If this is desirable - simply select it in the version history and use its action menu to load it in, just like the publishes in the main view.
 
 ### Associated review
 
@@ -222,17 +223,17 @@ with your implementation, change the value to `{config}/loader/my_hook.py`. This
 `hooks/loader/my_hook.py` in your configuration folder.
 
 Another second generation hooks feature that the loader is using is that hooks no longer need to have an `execute()`
-method. Instad, a hook is more like a normal class and can contain a collection of methods that all makes sense to
+method. Instead, a hook is more like a normal class and can contain a collection of methods that all makes sense to
 group together. In the case of the loader, your actions hook will need to implement the following two methods:
 
 ```
 def generate_actions(self, sg_publish_data, actions, ui_area)
-def execute_action(self, name, params, sg_publish_data)
+def execute_multiple_action(self, actions)
 ```
 
-For more information, please see the hook files that come with the app. The hooks also take advantage of inheritance,
-meaning that you don't need to override everything in the hook, but can more easily extend or augment the default hook
-in various ways, making hooks easier to manage.
+For more information, please see the hook files that come with the app. The hooks also take advantage of inheritance, meaning that you don't need to override everything in the hook, but can more easily extend or augment the default hook in various ways, making hooks easier to manage.
+
+Note that in version v1.1.13 and older, the application invoked the `execute_action` hook, which could be customized, every time a user wanted to execute an action on an item. Newer version invoke the `execute_multiple_actions` hook. In order to provide backward compatibility with existing hooks, the `execute_multiple_actions` hook actually invokes `execute_action` for each actions. If the application is reporting that the `execute_multiple_actions` hook is not defined after upgrading to `v1.1.14` or later, make sure that the `actions_hook` setting in your environment correctly inherits from the builtin Python hook `{self}/{engine_name}_actions.py`. To learn more about how you can derive custom hooks from the builtin ones, see our [Toolkit reference documentation](http://developer.shotgunsoftware.com/tk-core/core.html#hook). This will ex
 
 LINKBOX_DOC:5#The%20hook%20data%20type:Learn more about the second gen hook format here.
 
@@ -319,8 +320,6 @@ class MyActions(HookBaseClass):
         else:
             # call base class implementation
             super(MyActions, self).execute_action(name, params, sg_publish_data)
-
-
 ```
 
 We could then bind this new action to a set of publish types in the configuration:
