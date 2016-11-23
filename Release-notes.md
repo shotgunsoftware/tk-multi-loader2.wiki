@@ -11,7 +11,7 @@ Adds multi-selection support to the loader and UI tweaks and left hand tree view
 *Details:*
 
 ### Multiselection
-Enables multi-selection in the loader. Upon selecting multiple items, a user can now right-click on a selection to see the set of actions that can be executed on all publishes.
+Upon selecting multiple items, a user can now right-click on a selection to see the set of actions that can be executed on all publishes.
 
 This change is backwards compatible with the existing hooks. To learn more about how you can leverage the new  `execute_multiple_actions` hook method, please visit our [support page](https://support.shotgunsoftware.com/hc/en-us/articles/219033078).
 
