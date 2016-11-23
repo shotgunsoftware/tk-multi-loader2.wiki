@@ -3,18 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
-# v1.12.1
-**2016-Nov-21**
+# v1.12.2
+**2016-Nov-22**
 
-Left hand tree view is now sorted alphabetically.
-
-# v1.12.0
-**2016-Nov-18**
-
-Adds multi-selection support to the loader and UI tweaks.
+Adds multi-selection support to the loader and UI tweaks and left hand tree view is now sorted alphabetically.
 
 *Details:*
 
+### Multiselection
 Enables multi-selection in the loader. Upon selecting multiple items, a user can now right-click on a selection to see the set of actions that can be executed on all publishes.
 
 This change is backwards compatible with the existing hooks. To learn more about how you can leverage the new  `execute_multiple_actions` hook method, please visit our [support page](https://support.shotgunsoftware.com/hc/en-us/articles/219033078).
