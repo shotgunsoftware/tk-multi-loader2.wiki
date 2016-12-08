@@ -6,11 +6,11 @@ questions about a particular release, don't hesitate to contact our support team
 # v1.12.4
 **2016-Dec-08**
 
-Show
+'Show in the file system' available only when a folder widget has some paths.
 
 *Details:*
 
-Add Show
+Add 'Show in the file system' to a folder Actions menu only when there are some paths associated with its Shotgun entity. This is done at runtime when the folder is selected.
 
 
 # v1.12.3
