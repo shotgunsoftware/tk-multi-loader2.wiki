@@ -23,11 +23,6 @@ Fixes an issue where subfolders were not appearing in the middle view in the UI 
 
 Updated to use open sans font.
 
-# v1.13.1
-**2017-Jan-13**
-
-Do not display empty action menus in the publish view.
-
 # v1.13.0
 **2016-Dec-19**
 
