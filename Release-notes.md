@@ -8,6 +8,11 @@ questions about a particular release, don't hesitate to contact our support team
 
 Adds support for entity level actions.
 
+# v1.15.1
+**2017-May-04**
+
+Adds support for entity level actions.
+
 *Details:*
 
 Added entity actions. You can now define custom actions on entities (the folders showing up in the loader) just like you can define actions on publishes. This makes it possible to create workflows where you operate on a shot or an asset. Quick examples of workflows that can be realised by adding custom entity actions include
@@ -368,6 +373,8 @@ Updated Photoshop action to Add as a Layer
 - It is now possible to load another PSD, PSB or image in the current Photoshop document.
 - The loaded media is embedded in a new layer.
 - This works in all supported versions of Photoshop.
+
+
 
 
 
