@@ -3,6 +3,21 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.15.0
+**2017-May-04**
+
+Adds support for entity level actions.
+
+*Details:*
+
+Added entity actions. You can now define custom actions on entities (the folders showing up in the loader) just like you can define actions on publishes. This makes it possible to create workflows where you operate on a shot or an asset. Quick examples of workflows that can be realised by adding custom entity actions include
+
+- Ability to trigger a remote transfer for a shot.
+- Ability to change the status of something.
+- Ability to operate on all publishes inside a shot or asset.
+- Ability to find a cut for a sequence and load it in.
+
+
 # v1.14.3
 **2017-Mar-14**
 
@@ -353,6 +368,8 @@ Updated Photoshop action to Add as a Layer
 - It is now possible to load another PSD, PSB or image in the current Photoshop document.
 - The loaded media is embedded in a new layer.
 - This works in all supported versions of Photoshop.
+
+
 
 
 
