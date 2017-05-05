@@ -3,6 +3,20 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.16.0
+**2017-May-05**
+
+Hierarchy support and new default actions for maya, nuke and houdini.
+
+*Details:*
+
+- Adds hierarchy support to loader, including hierarchy based searching
+- Updates the defaults to use a hierarchy tab instead of the shot and asset tabs
+- Added houdini file COP support
+- Added maya image plane support
+- Added nuke open project support
+
+
 # v1.15.1
 **2017-May-04**
 
@@ -373,6 +387,8 @@ Updated Photoshop action to Add as a Layer
 - It is now possible to load another PSD, PSB or image in the current Photoshop document.
 - The loaded media is embedded in a new layer.
 - This works in all supported versions of Photoshop.
+
+
 
 
 
