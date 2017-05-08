@@ -16,12 +16,6 @@ Hierarchy support and new default actions for maya, nuke and houdini.
 - Added maya image plane support
 - Added nuke open project support
 
-
-# v1.15.1
-**2017-May-04**
-
-Adds support for entity level actions.
-
 # v1.15.1
 **2017-May-04**
 
