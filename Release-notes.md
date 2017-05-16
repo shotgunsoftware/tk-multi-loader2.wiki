@@ -6,16 +6,6 @@ questions about a particular release, don't hesitate to contact our support team
 # v1.16.2
 **2017-May-16**
 
-Fixes merge errors.
-
-# v1.16.1
-**2017-May-08**
-
-Hot fix for zero config merge
-
-# v1.16.0
-**2017-May-05**
-
 Hierarchy support and new default actions for maya, nuke and houdini.
 
 *Details:*
