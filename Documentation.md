@@ -1,3 +1,5 @@
+This document describes functionality only available if you have taken control over a Toolkit configuration. Please refer to the [Shotgun Integrations User Guide](https://support.shotgunsoftware.com/hc/en-us/articles/115000068574-Integrations-User-Guide#The%20Loader) for details.
+
 ## Configuration
 
 The loader is highly configurable and you can set it up in many different ways. There are two main configuration areas:
