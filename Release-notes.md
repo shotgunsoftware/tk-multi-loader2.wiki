@@ -11,7 +11,7 @@ A banner is now displayed to give a visual indication that a custom action has b
 # v1.16.3
 **2017-May-16**
 
-Now supports project item display in hierarchy 
+Now supports project item display in hierarchy.
 
 # v1.16.2
 **2017-May-16**
