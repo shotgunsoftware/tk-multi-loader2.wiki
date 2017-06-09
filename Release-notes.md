@@ -3,6 +3,11 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.17.0
+**2017-June-9**
+
+A banner is now displayed to give a visual indication that a custom action has been executed.
+
 # v1.16.3
 **2017-May-16**
 
