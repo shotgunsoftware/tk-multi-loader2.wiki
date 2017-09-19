@@ -4,11 +4,6 @@ bugs we have fixed, features we have added and things that may have changed. If 
 questions about a particular release, don't hesitate to contact our support team!
 
 # v1.17.7
-**2017-Sep-19**
-
-Play in sg panel now navigates to media player
-
-# v1.17.6
 **2017-Sep-09**
 
 Play in sg panel now navigates to media player
