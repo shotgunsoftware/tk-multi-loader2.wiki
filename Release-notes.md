@@ -3,6 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.18.0
+**2017-Oct-06**
+
+Implements image sequence frame range detection in Nuke when no template is available.
+
+*Details:*
+
+In a zero config project there is no access to templates. When we're in that situation, we now fall back on parsing the file name without a template to try to determine the start/end frame of an image sequence.
+
 # v1.17.7
 **2017-Sep-09**
 
