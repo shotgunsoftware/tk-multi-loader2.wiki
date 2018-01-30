@@ -3,6 +3,16 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.18.3
+**2018-Jan-30**
+
+Adds support for version driven browsing. 
+
+*Details:*
+
+This fixes a bug which previously prevented you to configure the loader in a way so that you would be browsing Versions in the left hand side tree and when you clicked a version you would see the publishes associated with that version.
+
+
 # v1.18.2
 **2018-Jan-22**
 
@@ -445,6 +455,8 @@ Updated Photoshop action to Add as a Layer
 - It is now possible to load another PSD, PSB or image in the current Photoshop document.
 - The loaded media is embedded in a new layer.
 - This works in all supported versions of Photoshop.
+
+
 
 
 
