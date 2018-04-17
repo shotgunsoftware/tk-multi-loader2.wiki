@@ -3,6 +3,24 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.18.4
+**2018-April-17**
+
+Adds support for complex filters to be used when setting the tab filters.
+
+*Details:*
+
+Previously you would not be able to add a filter to a tab through the settings that used sub conditions and  filter operators. With the update you can now do something like this:
+
+```
+filters:
+      - [project, is, "{context.project}"]
+      - filter_operator: "any"
+        filters:
+          - [entity, type_is, Asset]
+          - [entity, type_is, Shot]
+```
+
 # v1.18.3
 **2018-Jan-30**
 
