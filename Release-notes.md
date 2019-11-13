@@ -3,6 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.19.4
+**2019-Nov-12**
+
+Internal changes impacting metrics properties.
+
+*Details:*
+
+No change in user-facing functionality.
+
 # v1.19.3
 **2019-Jan-16**
 
