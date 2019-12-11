@@ -3,6 +3,16 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.19.5
+**2019-Dec-11**
+
+The application does not ship with the Blur Python based hooks for 3dsMax anymore.
+
+**Details:**
+
+The `tk-3dsmax` engine implementation has been upgraded to use `pymxs`. As such, the old Blur Python based hooks are not compatible anymore with the engine. They can be downloaded from [here](https://github.com/shotgunsoftware/tk-3dsmax-legacy/tree/master/hooks).
+
+
 # v1.19.4
 **2019-Nov-12**
 
