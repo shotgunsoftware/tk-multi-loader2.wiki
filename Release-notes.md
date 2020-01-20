@@ -6,6 +6,11 @@ questions about a particular release, don't hesitate to contact our support team
 # v1.19.5
 **2019-Dec-11**
 
+Publishes now show the entity display name instead of the entity name.
+
+# v1.19.5
+**2019-Dec-11**
+
 The application does not ship with the Blur Python based hooks for 3dsMax anymore.
 
 **Details:**
