@@ -6,12 +6,12 @@ questions about a particular release, don't hesitate to contact our support team
 # v1.20.2
 **2020-Mar-16**
 
-Adds Python 3 support to the Maya hook.
+Adds Python 3 support for the Maya hook.
 
 # v1.20.1
 **2020-Mar-2**
 
-Adds Python 3 support to the Photoshop hook.
+Adds Python 3 support for the Photoshop hook.
 
 # v1.20.0
 **2020-Feb-11**
