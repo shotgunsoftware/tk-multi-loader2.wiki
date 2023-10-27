@@ -3,6 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.23.2
+**2023-Oct-27**
+
+* Replace help screen with a Loader App documentation link.
+* Remove the 'Show Help Screen' action menu.
+* Add config option to use legacy filter widget.
+* Do not allow file items in the Loader to be dragged around.
+
 # v1.23.1
 **2023-Aug-15**
 
