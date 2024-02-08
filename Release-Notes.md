@@ -3,6 +3,12 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.23.3
+**2024-Feb-8**
+
+* Fixed mutable keyword argument: Multiloader.open_publish (Thanks to @j0yu).
+* Remove mogrify execution from build resources. Now it's part of the Azure CI workflow.
+
 # v1.23.2
 **2023-Oct-27**
 
