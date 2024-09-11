@@ -6,7 +6,7 @@ questions about a particular release, don't hesitate to contact our support team
 # v1.25.2
 **2024-Sep-9**
 
-- first phase python2 removing
+- First phase Python 2 removing
 - New build resources yml
 
 # v1.25.1
